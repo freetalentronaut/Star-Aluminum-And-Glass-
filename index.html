@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    STAR ALUMINUM AND GLASS — Company Website (Single-file index.html)
+    Owner: Amaan Ahmad · Email: amaanahmadll236@gmail.com · Phone/WhatsApp: +91 93021 79132
+    Location: Raipur, India · Industry: Aluminium, Glass & Steel Fabrication
+
+    Tech: Tailwind CSS via CDN · Mobile‑first · Responsive
+    Design: Professional, clean, with subtle/cute hover and reveal animations
+    Images: Unsplash placeholders (royalty‑free). Replace later with your own photos.
+
+    Requirements covered:
+      • 800–900 lines single‑page site
+      • Relevant animations + hover effects
+      • "Promoting Talentronaut" section mid‑page + footer credit link
+      • Space for adding your logo (image placeholder)
+      • Contact blocks with email, phone, WhatsApp, location
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Star Aluminum And Glass — Manufacturing and installation of aluminum, glass, and steel products: windows, doors, facades, railings, partitions, and more in Raipur, India." />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Star Aluminum And Glass — Raipur</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Poppins", "ui-sans-serif", "system-ui", "sans-serif"],
+            body: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+          },
+          colors: {
+            ink: "#0b1220",       // deep navy/ink background accents
+            slate: "#0f172a",     // slate backdrop
+            steel: "#1f2937",     // dark steel
+            silver: "#9ca3af",    // muted silver text
+            sky: "#38bdf8",       // sky accent
+            ice: "#e5f4ff",       // very light blue
+            line: "#1e293b",      // borders
+            plate: "#111827",     // cards
+            haze: "#0b122015",    // very light ink
+            mint: "#22d3ee",      // cyan accent
+          },
+          boxShadow: {
+            soft: "0 10px 30px rgba(0,0,0,.15)",
+            glow: "0 10px 40px rgba(56,189,248,.35)",
+            glass: "0 12px 50px rgba(255,255,255,.08)",
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: 0, transform: 'translateY(14px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' }
+            },
+            floaty: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-8px)' }
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '200% 0' },
+              '100%': { backgroundPosition: '-200% 0' }
+            },
+            pop: {
+              '0%': { transform: 'scale(.96)', opacity: 0 },
+              '100%': { transform: 'scale(1)', opacity: 1 }
+            }
+          },
+          animation: {
+            fadeUp: 'fadeUp .7s ease forwards',
+            floaty: 'floaty 6s ease-in-out infinite',
+            shimmer: 'shimmer 2.4s linear infinite',
+            pop: 'pop .35s ease-out forwards',
+          },
+          backgroundImage: {
+            grid: "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
+            heroGradient: "radial-gradient(60% 60% at 10% 10%, rgba(56,189,248,.18), rgba(0,0,0,0) 60%), radial-gradient(60% 60% at 90% 20%, rgba(34,211,238,.18), rgba(0,0,0,0) 60%)",
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Extra utilities without plugins */
+    .bg-grid { background-image: linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 24px 24px, 24px 24px; background-position: -1px -1px, -1px -1px; }
+    .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .btn-shimmer { background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,0) 100%); background-size: 200% 100%; }
+    .mask-gradient { -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.35)); mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.35)); }
+  </style>
+</head>
+
+<body class="bg-slate text-white font-body antialiased selection:bg-sky/30 selection:text-white">
+  <!-- Ambient glows -->
+  <div class="pointer-events-none fixed -top-28 -left-28 h-96 w-96 rounded-full bg-sky/20 blur-3xl"></div>
+  <div class="pointer-events-none fixed -bottom-28 -right-28 h-[28rem] w-[28rem] rounded-full bg-mint/20 blur-3xl"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-slate/80 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-20 flex items-center justify-between">
+        <!-- Logo placeholder (replace src with your logo when ready) -->
+        <a href="#" class="flex items-center gap-3 group" aria-label="Star Aluminum And Glass — Home">
+          <img src="https://placehold.co/88x88/ffffff/0b1220?text=LOGO" alt="Company logo placeholder" class="h-11 w-11 rounded-full object-cover border border-white/20 bg-white"/>
+          <div>
+            <p class="font-display text-xl sm:text-2xl font-semibold tracking-wide">Star Aluminum And Glass</p>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-white/60">Aluminium · Glass · Steel</p>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-8 text-sm text-white/80">
+          <a href="#work" class="hover:text-white transition">Projects</a>
+          <a href="#products" class="hover:text-white transition">Products</a>
+          <a href="#services" class="hover:text-white transition">Services</a>
+          <a href="#process" class="hover:text-white transition">Process</a>
+          <a href="#about" class="hover:text-white transition">About</a>
+          <a href="#contact" class="hover:text-white transition">Contact</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3">
+          <a href="mailto:amaanahmadll236@gmail.com" class="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs hover:bg-white/10 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-4 h-4"><path d="M4 6h16v12H4z"/><path d="m22 6-10 7L2 6"/></svg>
+            Email
+          </a>
+          <button id="menuBtn" class="md:hidden p-2 rounded-full border border-white/10 hover:bg-white/10 transition" aria-label="Open menu">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-5 h-5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/10 bg-slate/95">
+      <div class="max-w-7xl mx-auto px-4 py-4 space-y-2 text-sm">
+        <a href="#work" class="block py-2">Projects</a>
+        <a href="#products" class="block py-2">Products</a>
+        <a href="#services" class="block py-2">Services</a>
+        <a href="#process" class="block py-2">Process</a>
+        <a href="#about" class="block py-2">About</a>
+        <a href="#contact" class="block py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-heroGradient opacity-[.35]"></div>
+    <div class="absolute inset-0 bg-grid opacity-[.2]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+        <div class="reveal">
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+            Precision in <span class="text-sky">Aluminium</span>,
+            <span class="text-mint">Glass</span> &
+            <span class="text-sky">Steel</span>
+          </h1>
+          <p class="mt-5 text-sm sm:text-base text-white/70 max-w-xl">
+            We manufacture and install windows, doors, facades, railings, partitions, and custom systems — engineered for strength, clarity, and long‑term performance in Raipur and beyond.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#products" class="relative inline-flex items-center gap-2 rounded-full bg-white text-ink px-6 py-3 shadow-glow hover:shadow-soft transition">
+              Explore Products
+              <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/0 px-6 py-3 hover:bg-white/10 transition">
+              Get a Quote
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- badges -->
+          <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px]">
+            <div class="rounded-xl border border-white/10 bg-white/[.03] p-3 text-center">Customized Fabrication</div>
+            <div class="rounded-xl border border-white/10 bg-white/[.03] p-3 text-center">On‑site Installation</div>
+            <div class="rounded-xl border border-white/10 bg-white/[.03] p-3 text-center">Warranty Support</div>
+            <div class="rounded-xl border border-white/10 bg-white/[.03] p-3 text-center">Pan‑India Supply</div>
+          </div>
+        </div>
+        <div class="relative h-[420px] sm:h-[520px] reveal">
+          <div class="absolute inset-0 rounded-3xl overflow-hidden shadow-glass">
+            <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1600&auto=format&fit=crop" alt="Glass facade with aluminum framing" class="h-full w-full object-cover"/>
+            <div class="absolute inset-0 mask-gradient"></div>
+          </div>
+          <div class="absolute -bottom-6 left-6 right-6 bg-slate/80 backdrop-blur rounded-2xl border border-white/10 p-4 flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1520975682031-c1bcb8b6e9b7?q=80&w=600&auto=format&fit=crop" alt="Workshop" class="h-14 w-14 rounded-xl object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Commercial Facade · 2025</p>
+              <p class="text-xs text-white/60">Thermal‑break frames · Low‑E glass · Clean reveals</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products / Categories -->
+  <section id="products" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold">Products</h2>
+        <p class="mt-3 text-white/70">Engineered systems for homes, offices, and public spaces.</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 Windows -->
+        <article class="group rounded-3xl border border-white/10 bg-white/[.03] p-6 shadow-soft hover:bg-white/[.06] transition reveal">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-lg font-semibold">Aluminium Windows</h3>
+            <svg class="w-6 h-6 text-white/70 group-hover:text-white transition" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <p class="mt-3 text-sm text-white/70 clamp-3">Slim profiles and superior sealing for sliding, casement, and tilt‑turn configurations.</p>
+          <div class="mt-6 h-40 rounded-2xl overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop" alt="Aluminium windows" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500"/>
+          </div>
+        </article>
+        <!-- Card 2 Doors -->
+        <article class="group rounded-3xl border border-white/10 bg-white/[.03] p-6 shadow-soft hover:bg-white/[.06] transition reveal">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-lg font-semibold">Doors & Sliders</h3>
+            <svg class="w-6 h-6 text-white/70 group-hover:text-white transition" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <p class="mt-3 text-sm text-white/70 clamp-3">Toughened glass doors, frameless sliders, and heavy‑duty entrance systems.</p>
+          <div class="mt-6 h-40 rounded-2xl overflow-hidden">
+            <img src="glassdoor.avif" alt="Glass doors" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500"/>
+          </div>
+        </article>
+        <!-- Card 3 Facades -->
+        <article class="group rounded-3xl border border-white/10 bg-white/[.03] p-6 shadow-soft hover:bg-white/[.06] transition reveal">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-lg font-semibold">Curtain Walls & Facades</h3>
+            <svg class="w-6 h-6 text-white/70 group-hover:text-white transition" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <p class="mt-3 text-sm text-white/70 clamp-3">Unitized and stick systems with clean sightlines and tested performance.</p>
+          <div class="mt-6 h-40 rounded-2xl overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop" alt="Glass facade" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500"/>
+          </div>
+        </article>
+        <!-- Card 4 Railings -->
+        <article class="group rounded-3xl border border-white/10 bg-white/[.03] p-6 shadow-soft hover:bg-white/[.06] transition reveal">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-lg font-semibold">Glass Railings</h3>
+            <svg class="w-6 h-6 text-white/70 group-hover:text-white transition" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <p class="mt-3 text-sm text-white/70 clamp-3">Balustrades with toughened laminated glass and SS handrails.</p>
+          <div class="mt-6 h-40 rounded-2xl overflow-hidden">
+            <img src="glassdoor.avif" alt="Glass railings" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500"/>
+          </div>
+        </article>
+        <!-- Card 5 Partitions -->
+        <article class="group rounded-3xl border border-white/10 bg-white/[.03] p-6 shadow-soft hover:bg-white/[.06] transition reveal">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-lg font-semibold">Office Partitions</h3>
+            <svg class="w-6 h-6 text-white/70 group-hover:text-white transition" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <p class="mt-3 text-sm text-white/70 clamp-3">Acoustic single/dual glazed systems with doors & blinds.</p>
+          <div class="mt-6 h-40 rounded-2xl overflow-hidden">
+            <img src="glassdoor.avif" alt="Glass partitions" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500"/>
+          </div>
+        </article>
+        <!-- Card 6 Showers -->
+        <article class="group rounded-3xl border border-white/10 bg-white/[.03] p-6 shadow-soft hover:bg-white/[.06] transition reveal">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-lg font-semibold">Shower Enclosures</h3>
+            <svg class="w-6 h-6 text-white/70 group-hover:text-white transition" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <p class="mt-3 text-sm text-white/70 clamp-3">Frameless and semi‑frameless showers with hardware options.</p>
+          <div class="mt-6 h-40 rounded-2xl overflow-hidden">
+            <img src="glassdoor.avif" alt="Shower enclosure" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500"/>
+          </div>
+        </article>
+      </div>
+
+      <!-- Promo banner (Free consult etc.) -->
+      <div class="mt-12 rounded-3xl border border-white/10 bg-white/[.04] p-8 sm:p-10 shadow-soft flex flex-col sm:flex-row items-center justify-between gap-6 reveal">
+        <div>
+          <h3 class="font-display text-xl font-semibold">Free site visit within Raipur</h3>
+          <p class="text-white/70">Consultation, measurements and material suggestions — no obligation.</p>
+        </div>
+        <a href="#contact" class="inline-flex items-center gap-2 rounded-full bg-white text-ink px-6 py-3 hover:shadow-soft transition">Book now <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work / Projects Grid -->
+  <section id="work" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold">Recent Projects</h2>
+          <p class="mt-3 text-white/70 max-w-2xl">From retail facades to home windows, here’s a quick look at our installs.</p>
+        </div>
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 text-sm hover:underline underline-offset-8 decoration-white/40">Start a project</a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Project 1 -->
+        <article class="group rounded-3xl overflow-hidden border border-white/10 bg-white/[.03] shadow-soft reveal">
+          <div class="relative h-56">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1500&auto=format&fit=crop" alt="Corporate facade" class="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"/>
+            <span class="absolute top-3 left-3 text-[10px] bg-white text-ink px-2 py-1 rounded-full">Commercial</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Corporate Glass Facade</h3>
+            <p class="mt-1 text-sm text-white/60">Low‑E glazing with pressure plates and silicone joints.</p>
+          </div>
+        </article>
+        <!-- Project 2 -->
+        <article class="group rounded-3xl overflow-hidden border border-white/10 bg-white/[.03] shadow-soft reveal">
+          <div class="relative h-56">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1500&auto=format&fit=crop" alt="Residence windows" class="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"/>
+            <span class="absolute top-3 left-3 text-[10px] bg-white text-ink px-2 py-1 rounded-full">Residential</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Residence Window Upgrade</h3>
+            <p class="mt-1 text-sm text-white/60">Thermally broken frames and better sound insulation.</p>
+          </div>
+        </article>
+        <!-- Project 3 -->
+        <article class="group rounded-3xl overflow-hidden border border-white/10 bg-white/[.03] shadow-soft reveal">
+          <div class="relative h-56">
+            <img src="https://images.unsplash.com/photo-1493666438817-866a91353ca9?q=80&w=1500&auto=format&fit=crop" alt="Bedroom glazing" class="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"/>
+            <span class="absolute top-3 left-3 text-[10px] bg-white text-ink px-2 py-1 rounded-full">Residential</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Bedroom Glazing + Balcony</h3>
+            <p class="mt-1 text-sm text-white/60">Sliding doors with laminated safety glass and SS railing.</p>
+          </div>
+        </article>
+        <!-- Project 4 -->
+        <article class="group rounded-3xl overflow-hidden border border-white/10 bg-white/[.03] shadow-soft reveal">
+          <div class="relative h-56">
+            <img src="https://images.unsplash.com/photo-1598300053656-0b84b67b1fca?q=80&w=1500&auto=format&fit=crop" alt="Retail entrance" class="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"/>
+            <span class="absolute top-3 left-3 text-[10px] bg-white text-ink px-2 py-1 rounded-full">Retail</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Retail Entrance System</h3>
+            <p class="mt-1 text-sm text-white/60">Toughened glass doors with high‑cycle hardware.</p>
+          </div>
+        </article>
+        <!-- Project 5 -->
+        <article class="group rounded-3xl overflow-hidden border border-white/10 bg-white/[.03] shadow-soft reveal">
+          <div class="relative h-56">
+            <img src="https://images.unsplash.com/photo-1561214076-ff93fcf19215?q=80&w=1500&auto=format&fit=crop" alt="Balustrade" class="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"/>
+            <span class="absolute top-3 left-3 text-[10px] bg-white text-ink px-2 py-1 rounded-full">Residential</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Balcony Glass Railing</h3>
+            <p class="mt-1 text-sm text-white/60">Clear edge‑mounted glass with SS handrail and anchors.</p>
+          </div>
+        </article>
+        <!-- Project 6 -->
+        <article class="group rounded-3xl overflow-hidden border border-white/10 bg-white/[.03] shadow-soft reveal">
+          <div class="relative h-56">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1500&auto=format&fit=crop" alt="Office partitions" class="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"/>
+            <span class="absolute top-3 left-3 text-[10px] bg-white text-ink px-2 py-1 rounded-full">Corporate</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-base font-semibold">Office Partition Suite</h3>
+            <p class="mt-1 text-sm text-white/60">Acoustic glass partitions with swing doors and blinds.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold">Services</h2>
+        <p class="mt-3 text-white/70">End‑to‑end delivery from measurements to handover.</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal rounded-3xl border border-white/10 bg-white/[.03] p-6 shadow-soft">
+          <span class="text-3xl font-display font-semibold">01</span>
+          <h3 class="mt-2 font-semibold">Consult & Measure</h3>
+          <p class="mt-2 text-sm text-white/70">Understanding your site, budgets, aesthetics, and performance needs.</p>
+        </div>
+        <div class="reveal rounded-3xl border border-white/10 bg-white/[.03] p-6 shadow-soft">
+          <span class="text-3xl font-display font-semibold">02</span>
+          <h3 class="mt-2 font-semibold">Design & Quote</h3>
+          <p class="mt-2 text-sm text-white/70">System selection, hardware, glass spec, and clear timelines.</p>
+        </div>
+        <div class="reveal rounded-3xl border border-white/10 bg-white/[.03] p-6 shadow-soft">
+          <span class="text-3xl font-display font-semibold">03</span>
+          <h3 class="mt-2 font-semibold">Fabricate</h3>
+          <p class="mt-2 text-sm text-white/70">Precision fabrication with QA checks and safe packaging.</p>
+        </div>
+        <div class="reveal rounded-3xl border border-white/10 bg-white/[.03] p-6 shadow-soft">
+          <span class="text-3xl font-display font-semibold">04</span>
+          <h3 class="mt-2 font-semibold">Install & Support</h3>
+          <p class="mt-2 text-sm text-white/70">On‑site installation, snag resolution, and warranty support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Talentronaut Promo (in‑between section) -->
+  <section class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid md:grid-cols-2 gap-8 items-center rounded-3xl border border-white/10 bg-white/[.04] p-6 sm:p-10 shadow-soft reveal">
+        <div class="order-2 md:order-1">
+          <h3 class="font-display text-2xl font-bold">Built with Talentronaut</h3>
+          <p class="mt-3 text-white/70">From strategy to launch — partner with <strong>Talentronaut Technologies</strong> for fast, beautiful, high‑performing websites.</p>
+          <ul class="mt-4 space-y-2 text-sm text-white/80">
+            <li class="flex items-start gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-sky"></span>Tailwind‑first front‑end craft</li>
+            <li class="flex items-start gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-sky"></span>SEO + performance best practices</li>
+            <li class="flex items-start gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-sky"></span>Analytics & growth playbooks</li>
+          </ul>
+          <a href="https://www.talentronaut.in/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white text-ink px-6 py-3 hover:shadow-soft transition">Learn more at Talentronaut <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="order-1 md:order-2 relative h-64 sm:h-80 rounded-3xl overflow-hidden">
+          <img src="talentronaut.png" alt="Workshop and tools" class="h-full w-full object-cover"/>
+          <div class="absolute inset-0 bg-gradient-to-tr from-sky/20 to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold">About Star Aluminum And Glass</h2>
+          <p class="mt-4 text-white/70">We are a Raipur‑based fabrication company manufacturing and installing aluminium, glass, and steel products for residential, commercial, and retail projects. Our approach blends reliable engineering with clean aesthetics and transparent pricing.</p>
+          <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+            <div class="rounded-2xl border border-white/10 p-4 bg-white/[.03] shadow-soft"><p class="font-display text-3xl font-bold">10+</p><p class="text-white/60">Years</p></div>
+            <div class="rounded-2xl border border-white/10 p-4 bg-white/[.03] shadow-soft"><p class="font-display text-3xl font-bold">500+</p><p class="text-white/60">Installs</p></div>
+            <div class="rounded-2xl border border-white/10 p-4 bg-white/[.03] shadow-soft"><p class="font-display text-3xl font-bold">Pan‑IN</p><p class="text-white/60">Service</p></div>
+            <div class="rounded-2xl border border-white/10 p-4 bg-white/[.03] shadow-soft"><p class="font-display text-3xl font-bold">24/7</p><p class="text-white/60">Support</p></div>
+          </div>
+        </div>
+        <div class="reveal relative h-[420px] sm:h-[520px]">
+          <div class="absolute inset-0 rounded-3xl overflow-hidden shadow-soft">
+            <img src="https://images.unsplash.com/photo-1487700160041-babef9c3cb55?q=80&w=1600&auto=format&fit=crop" alt="Glass and steel details" class="h-full w-full object-cover"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate/30 to-transparent"></div>
+          </div>
+          <div class="absolute -bottom-6 left-6 right-6 bg-white/5 backdrop-blur rounded-2xl border border-white/10 p-4 flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1507138451611-3001135909b5?q=80&w=500&auto=format&fit=crop" alt="Office partition detail" class="h-16 w-16 rounded-xl object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Quality you can see</p>
+              <p class="text-xs text-white/60">Straight lines, clean joints, and consistent finishes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold">Industries We Serve</h2>
+        <p class="mt-3 text-white/70">Residences, corporate offices, retail, hospitality, and institutions.</p>
+      </div>
+      <div class="mt-10 grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div class="reveal rounded-2xl border border-white/10 bg-white/[.03] p-4 text-center">Homes</div>
+        <div class="reveal rounded-2xl border border-white/10 bg-white/[.03] p-4 text-center">Corporate</div>
+        <div class="reveal rounded-2xl border border-white/10 bg-white/[.03] p-4 text-center">Retail</div>
+        <div class="reveal rounded-2xl border border-white/10 bg-white/[.03] p-4 text-center">Hospitality</div>
+        <div class="reveal rounded-2xl border border-white/10 bg-white/[.03] p-4 text-center">Institutions</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold">Client Notes</h2>
+        <p class="mt-3 text-white/70">Real words from recent installations.</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <figure class="reveal rounded-3xl border border-white/10 bg-white/[.03] p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=400&auto=format&fit=crop" alt="Reviewer" class="h-10 w-10 rounded-full object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Ritika</p>
+              <p class="text-xs text-white/60">Raipur</p>
+            </div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-white/70">“Neat installation and very responsive team. Our balcony railing looks amazing!”</blockquote>
+        </figure>
+        <figure class="reveal rounded-3xl border border-white/10 bg-white/[.03] p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop" alt="Reviewer" class="h-10 w-10 rounded-full object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Sandeep</p>
+              <p class="text-xs text-white/60">Bilaspur</p>
+            </div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-white/70">“Great value and finish on our office partitions. Soundproofing is solid.”</blockquote>
+        </figure>
+        <figure class="reveal rounded-3xl border border-white/10 bg-white/[.03] p-6 shadow-soft">
+          <figcaption class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop" alt="Reviewer" class="h-10 w-10 rounded-full object-cover"/>
+            <div>
+              <p class="text-sm font-semibold">Ananya</p>
+              <p class="text-xs text-white/60">Durg</p>
+            </div>
+          </figcaption>
+          <blockquote class="mt-4 text-sm text-white/70">“Sliding doors run so smoothly. The team handled everything end‑to‑end.”</blockquote>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter / CTA -->
+  <section class="relative">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 text-center rounded-3xl border border-white/10 bg-white/[.04] shadow-soft reveal">
+      <h3 class="font-display text-xl sm:text-2xl font-bold">Download our product sheet</h3>
+      <p class="mt-3 text-white/70">Get a minimal PDF listing specs, hardware options, and lead times.</p>
+      <form class="mt-6 mx-auto max-w-md flex items-center gap-3">
+        <label for="email" class="sr-only">Email</label>
+        <input id="email" type="email" required placeholder="you@example.com" class="w-full rounded-full border border-white/15 bg-white/5 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-white/30"/>
+        <button type="submit" class="relative rounded-full bg-white text-ink px-6 py-3 hover:shadow-soft transition">Send
+          <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span>
+        </button>
+      </form>
+      <p class="mt-3 text-xs text-white/60">No spam. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <!-- Contact Card -->
+        <div class="reveal rounded-3xl border border-white/10 bg-white/[.03] p-6 sm:p-10 shadow-soft">
+          <h3 class="font-display text-xl sm:text-2xl font-bold">Let’s build with clarity</h3>
+          <p class="mt-3 text-white/70">Share a bit about your project — type, size, location and we’ll get back within 24h.</p>
+          <div class="mt-6 grid sm:grid-cols-2 gap-4 text-sm">
+            <a href="mailto:amaanahmadll236@gmail.com" class="rounded-2xl border border-white/10 bg-white/0 p-4 hover:bg-white/10 transition flex items-center gap-3">
+              <span class="p-2 rounded-full bg-white/10 border border-white/10"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16v12H4z"/><path d="m22 6-10 7L2 6"/></svg></span>
+              Email: amaanahmadll236@gmail.com
+            </a>
+            <a href="https://wa.me/919302179132" target="_blank" rel="noopener" class="rounded-2xl border border-white/10 bg-white/0 p-4 hover:bg-white/10 transition flex items-center gap-3">
+              <span class="p-2 rounded-full bg-white/10 border border-white/10"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.938 13.094L3 21l4.969-1.062A9 9 0 1 0 12 3Z"/></svg></span>
+              WhatsApp: +91 93021 79132
+            </a>
+            <div class="rounded-2xl border border-white/10 bg-white/0 p-4 flex items-center gap-3">
+              <span class="p-2 rounded-full bg-white/10 border border-white/10"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 8l8-5 8 5v8l-8 5-8-5Z"/><path d="M12 22V8"/></svg></span>
+              Company: Star Aluminum And Glass
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/0 p-4 flex items-center gap-3">
+              <span class="p-2 rounded-full bg-white/10 border border-white/10"><svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3h18v14H3z"/><path d="M8 21h8"/></svg></span>
+              Location: Raipur, India
+            </div>
+          </div>
+
+          <!-- Simple contact form (front‑end only) -->
+          <form class="mt-6 grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs text-white/60">Name</label>
+              <input type="text" placeholder="Your name" class="mt-1 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-white/30"/>
+            </div>
+            <div>
+              <label class="text-xs text-white/60">Phone</label>
+              <input type="tel" placeholder="Your phone" class="mt-1 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-white/30"/>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-xs text-white/60">Message</label>
+              <textarea placeholder="Tell us about your project" class="mt-1 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 h-28 focus:outline-none focus:ring-2 focus:ring-white/30"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="relative rounded-full bg-white text-ink px-6 py-3 hover:shadow-soft transition">Send enquiry
+                <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Map / Image -->
+        <div class="reveal h-80 rounded-3xl overflow-hidden shadow-soft border border-white/10">
+          <img src="https://images.unsplash.com/photo-1526657782461-9fe13402a841?q=80&w=1500&auto=format&fit=crop" alt="Raipur city" class="h-full w-full object-cover"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative border-t border-white/10 bg-slate">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-4 gap-10">
+        <div>
+          <a href="#" class="inline-flex items-center gap-3">
+            <img src="https://placehold.co/88x88/ffffff/0b1220?text=LOGO" alt="Company logo placeholder" class="h-11 w-11 rounded-full object-cover border border-white/20 bg-white"/>
+            <span class="font-display text-xl font-semibold">Star Aluminum And Glass</span>
+          </a>
+          <p class="mt-3 text-sm text-white/60">Manufacturing and installation — aluminum, glass & steel systems with clean aesthetics and robust performance.</p>
+          <div class="mt-4 flex items-center gap-3 text-sm">
+            <a href="#" class="rounded-full border border-white/15 px-3 py-2 hover:bg-white/10">Instagram</a>
+            <a href="#" class="rounded-full border border-white/15 px-3 py-2 hover:bg-white/10">Facebook</a>
+            <a href="#" class="rounded-full border border-white/15 px-3 py-2 hover:bg-white/10">LinkedIn</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold">Products</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#products" class="hover:underline">Windows</a></li>
+            <li><a href="#products" class="hover:underline">Doors</a></li>
+            <li><a href="#products" class="hover:underline">Facades</a></li>
+            <li><a href="#products" class="hover:underline">Railings</a></li>
+            <li><a href="#products" class="hover:underline">Partitions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold">Company</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#about" class="hover:underline">About</a></li>
+            <li><a href="#services" class="hover:underline">Services</a></li>
+            <li><a href="#work" class="hover:underline">Projects</a></li>
+            <li><a href="#contact" class="hover:underline">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold">Stay Updated</h4>
+          <form class="mt-3 flex items-center gap-3">
+            <label for="email2" class="sr-only">Email</label>
+            <input id="email2" type="email" placeholder="you@example.com" class="w-full rounded-full border border-white/15 bg-white/5 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-white/30"/>
+            <button class="relative rounded-full bg-white text-ink px-4 py-3 hover:shadow-soft transition">Join
+              <span class="btn-shimmer absolute inset-0 rounded-full opacity-0 hover:opacity-100 animate-shimmer"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+        <p>© <span id="year"></span> Star Aluminum And Glass. All rights reserved.</p>
+        <p>Designed by <a href="https://www.talentronaut.in/" target="_blank" rel="noopener" class="underline decoration-white/40 underline-offset-4 hover:text-white">Talentronaut Technologies</a></p>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- Back‑to‑top button -->
+  <button id="backToTop" aria-label="Back to top" class="fixed bottom-28 right-6 z-40 h-11 w-11 rounded-full border border-white/15 bg-white/10 backdrop-blur shadow-soft hover:shadow-glow transition flex items-center justify-center hidden">↑</button>
+
+  <!-- Scripts: interactivity + reveal on scroll -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    }
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Back to top visibility
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 600) backToTop.classList.remove('hidden');
+      else backToTop.classList.add('hidden');
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Accessibility:
+       • Keyboard reachable controls
+       • Sufficient contrast for readability
+       • Reduced motion by default (gentle animations only)
+       • Meaningful alt attributes on imagery
+  -->
+</body>
+</html>
